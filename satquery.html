@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SatQuery AI - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#0b1326",
+                        "surface-container-low": "#131b2e",
+                        "on-tertiary-container": "#00311f",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "surface-container-highest": "#2d3449",
+                        "on-secondary-container": "#a9bad3",
+                        "surface-bright": "#31394d",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-variant": "#2d3449",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-container-lowest": "#060e20",
+                        "on-primary-fixed-variant": "#004395",
+                        "primary-container": "#4d8eff",
+                        "on-primary": "#002e6a",
+                        "error-container": "#93000a",
+                        "surface-dim": "#0b1326",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container-high": "#222a3d",
+                        "background": "#0b1326",
+                        "on-primary-fixed": "#001a42",
+                        "on-surface": "#dae2fd",
+                        "outline-variant": "#424754",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary": "#003824",
+                        "on-secondary": "#213145",
+                        "surface-container": "#171f33",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-container": "#00a572",
+                        "primary": "#adc6ff",
+                        "on-background": "#dae2fd",
+                        "on-secondary-fixed": "#0b1c30",
+                        "on-primary-container": "#00285d",
+                        "primary-fixed": "#d8e2ff",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "on-tertiary-fixed": "#002113",
+                        "inverse-on-surface": "#283044",
+                        "inverse-primary": "#005ac2",
+                        "outline": "#8c909f",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-tint": "#adc6ff",
+                        "secondary": "#b7c8e1",
+                        "tertiary": "#4edea3",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-container": "#3a4a5f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin": "24px",
+                        "container-max": "1920px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "title-sm": ["Inter"],
+                        "data-mono": ["JetBrains Mono"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "title-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+                        "data-mono": ["13px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Custom scrollbar for technical feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b1326; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2d3449; 
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #424754; 
+        }
+        
+        /* Glow effects for active/primary states */
+        .glow-primary {
+            box-shadow: 0 0 8px rgba(173, 198, 255, 0.4);
+        }
+        .glow-border-active {
+            border-color: #3b82f6;
+            box-shadow: 0 0 4px #3b82f6;
+        }
+        
+        /* Map comparison slider */
+        input[type=range].comparison-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+            pointer-events: none;
+        }
+        input[type=range].comparison-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 48px;
+            width: 4px;
+            background: #adc6ff;
+            cursor: ew-resize;
+            pointer-events: auto;
+            box-shadow: 0 0 10px rgba(173, 198, 255, 0.8);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md h-screen overflow-hidden flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top App Bar (Custom Implementation based on Anchor styling) -->
+<header class="bg-surface-container dark:bg-surface-container border-b border-outline-variant dark:border-outline-variant flex justify-between items-center w-full px-margin h-16 z-50 shrink-0">
+<div class="flex items-center gap-4">
+<div class="font-display-lg text-display-lg font-bold text-primary dark:text-primary flex items-center gap-2 tracking-tight">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">satellite_alt</span>
+                SatQuery AI
+            </div>
+<div class="h-6 w-px bg-outline-variant mx-2"></div>
+<div class="flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Agentic Remote-Sensing Intelligence</span>
+<div class="flex items-center gap-1.5 mt-0.5">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary shadow-[0_0_6px_rgba(78,222,163,0.8)]"></div>
+<span class="font-data-mono text-data-mono text-tertiary text-[10px] uppercase">System Ready</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-bright dark:hover:bg-surface-bright transition-colors rounded-DEFAULT cursor-pointer active:opacity-80 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-bright dark:hover:bg-surface-bright transition-colors rounded-DEFAULT cursor-pointer active:opacity-80 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-bright dark:hover:bg-surface-bright transition-colors rounded-DEFAULT cursor-pointer active:opacity-80 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="ml-4 h-8 w-8 rounded-full border border-outline-variant overflow-hidden bg-surface-bright">
+<img alt="Analyst Profile" class="w-full h-full object-cover" data-alt="A detailed headshot of a professional analyst in a high-tech control room environment, dramatic blue and navy lighting, corporate modern technical style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuMfoogKl3rzlmatBmTT5OYJlUA_8x-Vr9U8Ynvm-LMkf_2lyaWWZL8lFTwMBwBb9PsKdHzHLNx820W3IvJUTy3vicT8fBRBT-XZLaGR9m4dJrRj-pepRaqkztNR5BWwGzlqcikxwC_7SCnxKGvJw_MkGENlXrZ7KPtlztByMjE4H5gB7Qma81wnjIZHHxqb6HBJB5D_-Ose04IEGq8mxYpd5vXjmzGCs8oWNo-vgkXo33Alh_KUwM"/>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="flex-1 flex overflow-hidden w-full max-w-container-max mx-auto">
+<!-- Left Panel: Inputs & Query (25% width approx) -->
+<aside class="w-[340px] bg-surface-container-low border-r border-outline-variant shrink-0 flex flex-col z-40 overflow-y-auto">
+<div class="p-4 flex flex-col gap-6">
+<!-- Data Source Section -->
+<section>
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">folder_data</span>
+                        Data Sources
+                    </h2>
+<!-- Upload Zone -->
+<div class="border border-dashed border-outline-variant bg-surface rounded-lg p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-bright hover:border-primary transition-all group mb-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center mb-3 group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface mb-1">Upload Imagery</span>
+<span class="font-caption text-caption text-on-surface-variant">Drag &amp; Drop GeoTIFF/PNG/JPEG</span>
+<span class="font-caption text-caption text-outline mt-1">Max 2 files for bi-temporal analysis</span>
+</div>
+<!-- Uploaded Files -->
+<div class="space-y-2">
+<div class="bg-surface border border-outline-variant rounded p-2.5 flex items-center justify-between group">
+<div class="flex items-center gap-3 overflow-hidden">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">image</span>
+<div class="flex flex-col overflow-hidden">
+<span class="font-data-mono text-[12px] text-on-surface truncate w-32">B04_20230514.tif</span>
+<span class="font-caption text-[10px] text-on-surface-variant">42.8 MB • GeoTIFF</span>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-1 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+<div class="bg-surface border border-outline-variant rounded p-2.5 flex items-center justify-between group">
+<div class="flex items-center gap-3 overflow-hidden">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">image</span>
+<div class="flex flex-col overflow-hidden">
+<span class="font-data-mono text-[12px] text-on-surface truncate w-32">B04_20230612.tif</span>
+<span class="font-caption text-[10px] text-on-surface-variant">43.1 MB • GeoTIFF</span>
+</div>
+</div>
+<button class="text-outline hover:text-error transition-colors p-1 opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</section>
+<div class="h-px w-full bg-outline-variant"></div>
+<!-- Analysis Mode -->
+<section>
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+                        Analysis Mode
+                    </h2>
+<div class="bg-surface border border-outline-variant rounded flex p-1">
+<button class="flex-1 font-caption text-caption py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-bright transition-colors">Single</button>
+<button class="flex-1 font-caption text-caption py-1.5 rounded-sm bg-primary-container text-on-primary-container font-medium shadow-[0_0_8px_rgba(77,142,255,0.2)]">Bi-temporal</button>
+<button class="flex-1 font-caption text-caption py-1.5 rounded-sm text-on-surface-variant hover:bg-surface-bright transition-colors">Opt+SAR</button>
+</div>
+</section>
+<div class="h-px w-full bg-outline-variant"></div>
+<!-- Query Section -->
+<section class="flex flex-col flex-1">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+                        AI Query
+                    </h2>
+<div class="flex flex-wrap gap-2 mb-3">
+<button class="px-2 py-1 bg-surface border border-outline-variant rounded-full font-caption text-[10px] text-on-surface-variant hover:bg-surface-bright hover:border-primary transition-colors">Find new structures</button>
+<button class="px-2 py-1 bg-surface border border-outline-variant rounded-full font-caption text-[10px] text-on-surface-variant hover:bg-surface-bright hover:border-primary transition-colors">Calculate NDVI diff</button>
+<button class="px-2 py-1 bg-surface border border-outline-variant rounded-full font-caption text-[10px] text-on-surface-variant hover:bg-surface-bright hover:border-primary transition-colors">Detect vehicle movement</button>
+</div>
+<div class="relative flex-1 min-h-[120px] mb-4">
+<textarea class="w-full h-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-all resize-none" placeholder="Ask a question about your satellite imagery...
+e.g. 'Identify all areas of deforestation between these two dates'"></textarea>
+<div class="absolute bottom-3 right-3 text-outline">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</div>
+</div>
+<button class="w-full bg-[#3b82f6] hover:bg-primary text-surface-container-lowest font-title-sm text-title-sm py-3 px-4 rounded-lg flex items-center justify-center gap-2 glow-primary transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+                        Execute Analysis
+                    </button>
+</section>
+</div>
+</aside>
+<!-- Center Viewer (Main Canvas) -->
+<main class="flex-1 bg-[#0f172a] relative overflow-hidden flex flex-col min-w-[500px]">
+<!-- Top Controls Over Map -->
+<div class="absolute top-4 left-4 right-4 z-20 flex justify-between items-start pointer-events-none">
+<!-- View Mode / Location Info -->
+<div class="bg-surface-container-high/60 backdrop-blur-[12px] border border-outline-variant rounded flex items-center p-1 pointer-events-auto">
+<div class="px-3 py-1 border-r border-outline-variant">
+<span class="font-data-mono text-data-mono text-primary">N 47° 36' 22.4"  W 122° 19' 55.2"</span>
+</div>
+<div class="px-3 py-1 flex gap-2 text-on-surface-variant font-caption text-caption">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_today</span> May 14 vs Jun 12</span>
+<span class="flex items-center gap-1 ml-2"><span class="material-symbols-outlined text-[14px]">zoom_in</span> 15m/px</span>
+</div>
+</div>
+<!-- Tools -->
+<div class="flex gap-2 pointer-events-auto">
+<div class="bg-surface-container-high/60 backdrop-blur-[12px] border border-outline-variant rounded flex p-1">
+<button class="p-1.5 text-on-surface hover:text-primary transition-colors rounded-sm hover:bg-surface-bright"><span class="material-symbols-outlined text-[20px] stroke-[1.5px]">layers</span></button>
+<div class="w-px bg-outline-variant mx-1 my-1"></div>
+<button class="p-1.5 text-primary bg-primary-container/20 transition-colors rounded-sm"><span class="material-symbols-outlined text-[20px] stroke-[1.5px]">grid_on</span></button>
+<button class="p-1.5 text-on-surface hover:text-primary transition-colors rounded-sm hover:bg-surface-bright"><span class="material-symbols-outlined text-[20px] stroke-[1.5px]">straighten</span></button>
+</div>
+</div>
+</div>
+<!-- The Imagery Canvas (Bi-temporal Split View) -->
+<div class="relative w-full h-full flex-1 overflow-hidden group">
+<!-- 'After' Image (Base layer) -->
+<div class="absolute inset-0 bg-cover bg-center" data-alt="High resolution satellite imagery, nadir view, dark technical style, showing industrial port facility or urban area, highly detailed terrain, deep dark navy tones, slight blue tint, 'after' state with slight changes." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCcVb3ew4wdTKbpBkJOogohHJ3XSpFwIaTLeMgCn7wxGzEw8gQ6lMpW7En2Udx1yPhXelXaK-E8QTS3DS_FNOsXNxu9dSwC8Mj7iTB9IutcvxSeE2tYtQmbPgtG65iiytTaBqy4sY0KY3b8UgZdbYG2FrlqnXipwjfSBOGvnbIFqwiwI9Rvr28BWAPCKX2Cx9oGW_7okESlvQOGfqtoVMRYfhizEqLyKTIIO-Anv1BSdcOlJsoT1l6Y')">
+<!-- Overlay Highlights (Generated by AI) -->
+<div class="absolute top-1/4 left-1/3 w-32 h-24 border border-error bg-error/10 z-10 flex flex-col justify-end p-1">
+<span class="font-data-mono text-[10px] text-error bg-surface-container-lowest/80 px-1 w-fit border border-error/50">CHG_01</span>
+</div>
+<div class="absolute top-2/3 right-1/4 w-48 h-16 border border-error bg-error/10 z-10 flex flex-col justify-end p-1">
+<span class="font-data-mono text-[10px] text-error bg-surface-container-lowest/80 px-1 w-fit border border-error/50">CHG_02</span>
+</div>
+</div>
+<!-- 'Before' Image (Clipped layer) -->
+<div class="absolute inset-0 bg-cover bg-center overflow-hidden" id="before-layer" style="width: 50%; border-right: 1px solid rgba(173,198,255,0.3);">
+<div class="absolute inset-0 min-w-[100vw] bg-cover bg-center" data-alt="High resolution satellite imagery, nadir view, dark technical style, showing industrial port facility or urban area, highly detailed terrain, deep dark navy tones, slight blue tint, 'before' state." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCew5o0fWITmVO_JHa4tQPrYJuG_m-nG9Koa_JftVqUJvLiAKQD6wb48ugc5Zt7c1BMzuOKDcVPi2WVPAuTBeXGWtFi_wa9TrTJ9P3GQyQ_WIcFZIotXwtumPAG3m73UQfKSoWSZX0y1U_ScuktSUxz8yOSEtogXDC6vVKwJoyZogShEWIxKFWMC0bu5zzprgeS7ew8niLBSacwW4wuoSLVHNsGQz2MAnUzwZo2nS8IJMWCt4-tWgLq')"></div>
+</div>
+<!-- Slider Control -->
+<input class="comparison-slider" id="compareSlider" max="100" min="0" type="range" value="50"/>
+<!-- Date Labels floating on imagery -->
+<div class="absolute bottom-6 left-6 bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant px-2 py-1 rounded font-data-mono text-[11px] text-on-surface z-20 pointer-events-none">
+                    PRE: 2023-05-14
+                </div>
+<div class="absolute bottom-6 right-6 bg-surface-container-lowest/80 backdrop-blur-sm border border-outline-variant px-2 py-1 rounded font-data-mono text-[11px] text-on-surface z-20 pointer-events-none">
+                    POST: 2023-06-12
+                </div>
+</div>
+<!-- Bottom Left Navigation/Controls -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 pointer-events-auto z-20">
+<div class="bg-surface-container-high/60 backdrop-blur-[12px] border border-outline-variant rounded flex p-1 shadow-lg">
+<button class="p-1.5 text-on-surface hover:text-primary transition-colors rounded-sm hover:bg-surface-bright"><span class="material-symbols-outlined text-[20px]">remove</span></button>
+<div class="px-2 flex items-center font-data-mono text-[12px] text-on-surface-variant min-w-[48px] justify-center">100%</div>
+<button class="p-1.5 text-on-surface hover:text-primary transition-colors rounded-sm hover:bg-surface-bright"><span class="material-symbols-outlined text-[20px]">add</span></button>
+<div class="w-px bg-outline-variant mx-1 my-1"></div>
+<button class="p-1.5 text-on-surface hover:text-primary transition-colors rounded-sm hover:bg-surface-bright" title="Reset View"><span class="material-symbols-outlined text-[20px]">my_location</span></button>
+</div>
+</div>
+<script>
+                const slider = document.getElementById('compareSlider');
+                const beforeLayer = document.getElementById('before-layer');
+                slider.addEventListener('input', (e) => {
+                    beforeLayer.style.width = `${e.target.value}%`;
+                });
+            </script>
+</main>
+<!-- Right Panel: Results & Audit (approx 320-400px width) -->
+<aside class="w-[380px] bg-[#1e293b] border-l border-[#334155] shrink-0 flex flex-col z-40">
+<!-- Results Header -->
+<div class="p-4 border-b border-[#334155] bg-surface-container flex items-center justify-between">
+<h2 class="font-headline-md text-title-sm font-semibold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">analytics</span>
+                    Analysis Results
+                </h2>
+<span class="px-2 py-0.5 rounded bg-tertiary/10 border border-tertiary/30 text-tertiary font-data-mono text-[10px] uppercase flex items-center gap-1">
+<div class="w-1.5 h-1.5 bg-tertiary rounded-full animate-pulse"></div>
+                    Completed
+                </span>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-5">
+<!-- Primary Answer -->
+<div class="bg-surface border border-[#334155] rounded-lg p-4 shadow-sm relative overflow-hidden glow-border-active">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex items-start gap-3 mb-3">
+<div class="mt-1">
+<span class="material-symbols-outlined text-primary text-[24px]">psychology</span>
+</div>
+<div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-1">Change Detection Summary</h3>
+<p class="font-body-md text-[13px] text-on-surface-variant leading-relaxed">
+                                Detected <strong class="text-on-surface">2 significant structural changes</strong> between the provided dates. Analysis indicates new construction activity (approx. 4,200 sq m) in the north-east sector and vegetation clearing in the central yard.
+                            </p>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-outline-variant/50">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">Confidence Score</span>
+<span class="font-data-mono text-[12px] text-tertiary">87%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full w-[87%] shadow-[0_0_8px_rgba(78,222,163,0.6)]"></div>
+</div>
+</div>
+</div>
+<!-- Evidence / Explanation -->
+<div>
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Evidence Highlights</h4>
+<div class="bg-[#1e293b] border border-[#334155] rounded p-3 text-[12px] text-on-surface-variant font-body-md flex gap-3">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">center_focus_strong</span>
+<p>Highlighted red regions on the viewer indicate areas exceeding the standard deviation threshold for pixel variance. Bounding boxes denote concentrated change clusters.</p>
+</div>
+</div>
+<!-- Execution Audit Trail -->
+<div>
+<div class="flex items-center justify-between mb-3 cursor-pointer group">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase group-hover:text-primary transition-colors">Execution Details</h4>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">expand_less</span>
+</div>
+<div class="bg-surface-container-low border border-[#334155] rounded-lg p-3 font-data-mono text-[11px]">
+<ul class="space-y-3 relative before:absolute before:inset-y-1 before:left-[7px] before:w-px before:bg-[#334155]">
+<li class="relative pl-6 flex flex-col gap-0.5">
+<div class="absolute left-1 top-1 w-2 h-2 rounded-full bg-outline-variant border-2 border-surface-container-low"></div>
+<span class="text-on-surface-variant">Task Initialized</span>
+<span class="text-outline text-[10px]">Change Analysis Request</span>
+</li>
+<li class="relative pl-6 flex flex-col gap-0.5">
+<div class="absolute left-1 top-1 w-2 h-2 rounded-full bg-outline-variant border-2 border-surface-container-low"></div>
+<span class="text-on-surface-variant">Inputs Validated</span>
+<span class="text-primary-fixed-dim">2x GeoTIFF (EPSG:3857)</span>
+</li>
+<li class="relative pl-6 flex flex-col gap-0.5">
+<div class="absolute left-1 top-1 w-2 h-2 rounded-full bg-outline-variant border-2 border-surface-container-low"></div>
+<span class="text-on-surface-variant">Agent Reasoning</span>
+<span class="text-outline text-[10px]">Selected model: <span class="text-secondary-fixed">SatVision-V3-Change</span></span>
+</li>
+<li class="relative pl-6 flex flex-col gap-0.5">
+<div class="absolute left-1 top-1 w-2 h-2 rounded-full bg-tertiary shadow-[0_0_4px_rgba(78,222,163,0.8)] border-2 border-surface-container-low"></div>
+<span class="text-on-surface">Execution Complete</span>
+<span class="text-outline text-[10px]">Parameters: Threshold 0.30, Min Area 50m²</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Footer / Export -->
+<div class="p-4 border-t border-[#334155] bg-surface-container mt-auto">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-3">Export Report</h4>
+<div class="flex gap-2">
+<button class="flex-1 bg-surface border border-[#334155] hover:border-primary text-on-surface font-title-sm text-[13px] py-2 px-3 rounded flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+                        PDF
+                    </button>
+<button class="flex-1 bg-surface border border-[#334155] hover:border-primary text-on-surface font-title-sm text-[13px] py-2 px-3 rounded flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">data_object</span>
+                        JSON
+                    </button>
+</div>
+</div>
+</aside>
+</div>
+</body></html>
